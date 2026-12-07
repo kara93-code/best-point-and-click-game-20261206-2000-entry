@@ -2,7 +2,7 @@
 // dialogue, the inventory strip, the payoff banner and the cursor tag — in
 // that order, so every shot shows the whole game at a glance.
 import { DIALOGUE, FIELD, FONT, PALETTE, TIDE_MAX_SECONDS } from './config.js';
-import { deliveredCount } from './state.js';
+import { deliveredCount, streakMultiplier } from './state.js';
 import { paintScene } from './scene.js';
 import { drawTideBar } from './tide.js';
 import { drawInventoryStrip, drawLetterLedger } from './inventory.js';
@@ -35,11 +35,13 @@ function drawHud(ctx, state) {
   ctx.textAlign = 'left';
   ctx.textBaseline = 'middle';
   ctx.fillText('TIDELETTERS — 6 Letters, 3 Doors, 1 Rising Tide', 16, 29);
-  drawTideBar(ctx, 540, 19, 280, state.tideSeconds, TIDE_MAX_SECONDS);
+  drawTideBar(ctx, 540, 19, 150, state.tideSeconds, TIDE_MAX_SECONDS);
   ctx.fillStyle = PALETTE.text;
   ctx.font = `bold 20px ${FONT}`;
   ctx.textAlign = 'right';
-  ctx.fillText(`SCORE ${state.score}  ·  SEALS ${deliveredCount(state)}/6`, 1264, 29);
+  // R3: the streak multiplier sits in the HUD, so the cost of a wrong door
+  // (reset to ×1.0) and the reward of a run (×1.5) are visible every frame.
+  ctx.fillText(`SCORE ${state.score}  ·  SEALS ${deliveredCount(state)}/6  ·  STREAK ×${streakMultiplier(state.streak).toFixed(1)}`, 1264, 29);
   ctx.textAlign = 'left';
 }
 
@@ -71,12 +73,15 @@ function drawBanner(ctx, state) {
   const width = ctx.measureText(state.banner.text).width + 48;
   const x = (FIELD.width - width) / 2;
   const y = 96;
-  ctx.fillStyle = 'rgba(18, 41, 31, 0.95)';
+  // R3: a wrong door's banner keeps the delivery banner's place and size,
+  // but in a contrasting red, so a negative result reads as negative.
+  const wrong = state.banner.tone === 'wrong';
+  ctx.fillStyle = wrong ? 'rgba(66, 20, 16, 0.95)' : 'rgba(18, 41, 31, 0.95)';
   ctx.fillRect(x, y, width, 46);
-  ctx.strokeStyle = PALETTE.gold;
+  ctx.strokeStyle = wrong ? '#e06a4a' : PALETTE.gold;
   ctx.lineWidth = 2;
   ctx.strokeRect(x, y, width, 46);
-  ctx.fillStyle = '#ffe1a0';
+  ctx.fillStyle = wrong ? '#ffd9c9' : '#ffe1a0';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   ctx.fillText(state.banner.text, FIELD.width / 2, y + 24);

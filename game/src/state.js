@@ -64,6 +64,14 @@ export function deliverToDoor(state, doorId) {
     state.streak = 0;
     state.tideSeconds = Math.max(0, state.tideSeconds - TIDE_WRONG_PENALTY);
     state.heronMemory.wrongDoors.push(doorId);
+    // R3: a wrong door gets a banner as big as a delivery's, in a
+    // contrasting red, so the cost (−15s tide, streak reset) is seen, not
+    // just logged in the heron's memory.
+    state.banner = {
+      text: 'WRONG DOOR — TIDE −15s · STREAK RESET TO ×1.0',
+      secondsLeft: 4,
+      tone: 'wrong',
+    };
     state.dialogue = {
       speaker: 'HERON',
       text: `You tried the ${door.name} already. Its seal is not yours — the heron remembers.`,

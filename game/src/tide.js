@@ -28,5 +28,7 @@ export function drawTideBar(ctx, x, y, width, seconds, maxSeconds) {
   ctx.font = `bold 20px ${'system-ui, sans-serif'}`;
   ctx.textAlign = 'left';
   ctx.textBaseline = 'middle';
-  ctx.fillText(`TIDE ${formatTide(seconds)} LEFT`, x + width + 12, y + 10);
+  // R3: no "LEFT" — the countdown and the bar already say time is left,
+  // and the word cost the pixels the STREAK readout needs.
+  ctx.fillText(`TIDE ${formatTide(seconds)}`, x + width + 12, y + 10);
 }

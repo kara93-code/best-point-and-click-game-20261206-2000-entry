@@ -34,7 +34,9 @@ export function stageShot(name, state) {
     state.hover = 'heron';
     state.mouse = { x: 1140, y: 280 };
     state.tideSeconds = 288;
-    state.banner = null;
+    // R3: the WRONG DOOR banner from the wrong delivery stays up — this
+    // shot teaches that a wrong door has a visible cost, and the heron is
+    // the way back.
     return;
   }
   if (name === 'payoff') {
