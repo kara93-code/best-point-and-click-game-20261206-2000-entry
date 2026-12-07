@@ -52,6 +52,11 @@ export function drawInventoryStrip(ctx, state) {
   ctx.strokeRect(rect.x, rect.y, rect.width, rect.height);
   if (letter !== null) {
     drawEnvelope(ctx, rect.x + 10, rect.y + 8, 52, 40, letter.seal);
+    // R2: ring the carried letter's seal in the same gold as its door, so
+    // the matching pair is one glance apart.
+    ctx.strokeStyle = PALETTE.gold;
+    ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.arc(rect.x + 36, rect.y + 30, 16, 0, Math.PI * 2); ctx.stroke();
     ctx.fillStyle = PALETTE.text;
     ctx.font = `bold 17px ${FONT}`;
     ctx.fillText(`LETTER #${letter.id} — ${letter.seal.toUpperCase()} SEAL`, rect.x + 74, rect.y + 25);

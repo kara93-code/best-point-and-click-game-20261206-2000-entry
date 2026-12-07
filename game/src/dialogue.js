@@ -1,7 +1,7 @@
 // Every spoken line in one place: the heron's memory lines, the doors'
 // answers and the delivery lines. The heron never repeats itself — what it
 // says depends on what the player already did.
-export const HERON_GREETING = 'The tide waits for no letter, Nara.';
+export const HERON_GREETING = 'Match the wax seal to its door, Nara — the tide waits for no letter.';
 
 export const DOOR_KNOCK = {
   boathouse: 'From inside: “Nets first, letters second — but the dawn mender is here.”',

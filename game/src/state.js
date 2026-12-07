@@ -6,6 +6,7 @@ import {
   DOORS, LETTERS, NARA_START_X, NARA_WALK_SPEED, SCORE,
   TIDE_DELIVERY_BONUS, TIDE_MAX_SECONDS, TIDE_START_SECONDS, TIDE_WRONG_PENALTY,
 } from './config.js';
+import { HERON_GREETING } from './dialogue.js';
 
 export function createGameState() {
   return {
@@ -19,7 +20,7 @@ export function createGameState() {
     heronMemory: { delivered: [], wrongDoors: [], hintsAsked: 0 },
     nara: { x: NARA_START_X, targetX: NARA_START_X, walking: false },
     pendingDoor: null,
-    dialogue: { speaker: 'HERON', text: 'The tide waits for no letter, Nara.' },
+    dialogue: { speaker: 'HERON', text: HERON_GREETING },
     memoryLine: '',
     banner: null, // { text, secondsLeft }
     hover: null, // door id | 'heron' | 'letter' | null

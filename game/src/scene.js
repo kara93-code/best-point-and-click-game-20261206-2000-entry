@@ -2,6 +2,7 @@
 // gradients. No image files, no network — every pixel comes from this file.
 import { DOORS, FIELD, HERON_POST, PALETTE } from './config.js';
 import { createRandom } from './random.js';
+import { currentLetter } from './state.js';
 
 const shimmer = createRandom(7);
 const SHIMMER_LINES = [];
@@ -223,6 +224,17 @@ function paintDoorHouse(ctx, door, state) {
   ctx.fillStyle = PALETTE.muted;
   ctx.font = `12px ${'system-ui, sans-serif'}`;
   ctx.fillText(door.sealName, plateX, plateY - 42);
+  // R2: the carried letter's matching door is ringed in gold, so the pair
+  // reads at a glance in every frame — same gold as the letter's own seal.
+  const carried = currentLetter(state);
+  if (carried !== null && carried.seal === door.seal) {
+    ctx.strokeStyle = PALETTE.gold;
+    ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.arc(plateX, plateY, 33, 0, Math.PI * 2); ctx.stroke();
+    ctx.strokeStyle = 'rgba(242, 176, 76, 0.45)';
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(plateX, plateY, 38, 0, Math.PI * 2); ctx.stroke();
+  }
 }
 
 function paintHeron(ctx, state) {
